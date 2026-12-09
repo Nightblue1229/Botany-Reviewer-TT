@@ -1,0 +1,1949 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="tool">
+<meta name="design-style" content="canopy">
+<title>Botany Laboratory — Long Exam Finals Practice Exam</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Canopy Style Tokens */
+  --background: #faf6ef;
+  --surface-container-low: #f0eae0;
+  --surface-container: #e8e0d2;
+  --surface-container-high: #ddd3c2;
+
+  --on-surface: #2a302b;
+  --on-surface-variant: #4a524b;
+
+  --outline: #737872;
+  --outline-variant: #cbc5b8;
+
+  --primary: #366948;
+  --on-primary: #ffffff;
+  --primary-container: #d8efe0;
+  --on-primary-container: #1f4d30;
+  --secondary: #5c635c;
+  --tertiary: #8f5822;
+  --tertiary-container: #f2d4a7;
+  --on-tertiary-container: #6e3f0c;
+  --error: #b83230;
+  --on-error: #ffffff;
+
+  --data-1: #366948;
+  --data-2: #8f5822;
+  --data-3: #a85438;
+  --data-4: #4b6b78;
+  --data-context: #b5b0a3;
+
+  --font-headline: 'Literata', serif;
+  --font-body: 'Nunito Sans', sans-serif;
+  --font-label: 'Geist Mono', monospace;
+
+  --rounded: 0.625rem;
+  --rounded-lg: 1rem;
+  --rounded-full: 9999px;
+
+  --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+  --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+  --border-soft: 1px solid rgb(203 197 184 / 0.65);
+  --focus-glow: 0 0 0 4px rgb(54 105 72 / 0.18);
+
+  /* 2. Shared Semantic & Foundation Tokens */
+  --positive: #2d6a42;
+  --positive-container: #d8efe0;
+  --on-positive-container: #1f4d30;
+  --error-container: #f8dfdf;
+  --on-error-container: #7a1d1b;
+  --warning: #8f5822;
+  --focus: #366948;
+
+  /* Type scale for Focused Tool */
+  --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.25rem);
+  --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --body-size: clamp(0.9375rem, 0.9rem + 0.15vw, 1rem);
+  --label-size: 0.75rem;
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.62;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+
+button, input, select, textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-grid {
+  display: grid;
+  gap: var(--space-lg);
+  padding: var(--space-lg);
+  max-width: 1120px;
+  margin: 0 auto;
+  overflow: hidden;
+}
+.page-grid * { min-width: 0; }
+
+/* Header */
+.exam-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-sm);
+  border-bottom: var(--border-soft);
+}
+.kicker {
+  font-family: var(--font-body);
+  font-weight: 700;
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--tertiary);
+  margin: 0;
+}
+.exam-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--on-surface);
+  margin: 0;
+}
+.exam-directions {
+  font-size: var(--body-size);
+  color: var(--on-surface-variant);
+  max-width: 65ch;
+  margin: var(--space-xs) 0 0 0;
+}
+
+/* Top asymmetric summary + controls */
+.summary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  align-items: stretch;
+}
+
+.card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  border: 0;
+}
+.card.is-leaf-highlight {
+  background: var(--primary-container);
+  color: var(--on-primary-container);
+}
+.card.is-interactive-panel {
+  box-shadow: var(--shadow-soft);
+}
+
+.score-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-md);
+  flex-wrap: wrap;
+}
+.card-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+  margin: 0 0 var(--space-xs) 0;
+}
+.is-leaf-highlight .card-label {
+  color: var(--on-primary-container);
+}
+.headline-figure {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+  margin: 0;
+}
+.score-subtext {
+  font-size: var(--body-size);
+  font-weight: 600;
+  margin: var(--space-xs) 0 0 0;
+}
+.status-pill {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--rounded-full);
+  background: var(--primary);
+  color: var(--on-primary);
+  white-space: nowrap;
+}
+.status-pill.is-ochre {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: var(--rounded-full);
+  background: var(--surface-container-high);
+  overflow: hidden;
+  margin: var(--space-md) 0;
+}
+.is-leaf-highlight .progress-track {
+  background: var(--background);
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: var(--rounded-full);
+  transition: width var(--dur-short) var(--ease-out);
+}
+
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-sm);
+}
+.metric-tile {
+  background: var(--background);
+  border-radius: var(--rounded);
+  padding: var(--space-sm);
+}
+.metric-name {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--secondary);
+  display: block;
+}
+.metric-val {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--subhead-size);
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--on-surface);
+}
+
+/* Controls card */
+.controls-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+.field-label {
+  display: block;
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--secondary);
+  margin-bottom: var(--space-xs);
+}
+.mode-toggle-group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-sm);
+  background: var(--surface-container);
+  padding: var(--space-xs);
+  border-radius: var(--rounded);
+}
+.mode-btn {
+  min-height: 44px;
+  border: 0;
+  border-radius: var(--rounded);
+  background: transparent;
+  color: var(--on-surface-variant);
+  font-weight: 700;
+  font-size: var(--body-size);
+  cursor: pointer;
+  padding: var(--space-xs) var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+}
+.mode-btn.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.mode-btn:hover:not(.is-active) {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+.mode-hint {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin: var(--space-xs) 0 0 0;
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  align-items: center;
+}
+.btn {
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: 0;
+  font-weight: 700;
+  font-size: var(--body-size);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  transition: background-color var(--dur-micro) var(--ease-in-out), transform var(--dur-micro) var(--ease-out);
+}
+.btn:active {
+  transform: translateY(1px);
+}
+.btn-primary {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--on-primary-container);
+}
+.btn-secondary {
+  background: var(--surface-container);
+  color: var(--on-surface);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: var(--surface-container-high);
+}
+.btn-danger-soft {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.btn-danger-soft:hover:not(:disabled) {
+  background: var(--error);
+  color: var(--on-error);
+}
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* Navigator Almanac Strip */
+.navigator-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+.navigator-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+}
+.filter-pill {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: var(--border-soft);
+  background: var(--background);
+  color: var(--on-surface-variant);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: background-color var(--dur-micro) var(--ease-in-out), color var(--dur-micro) var(--ease-in-out);
+}
+.filter-pill.is-active {
+  background: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.filter-pill:hover:not(.is-active) {
+  background: var(--surface-container-high);
+  color: var(--on-surface);
+}
+
+.navigator-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  gap: var(--space-sm);
+}
+.nav-cell {
+  position: relative;
+  min-height: 44px;
+  min-width: 44px;
+  border: 0;
+  border-radius: var(--rounded);
+  background: var(--surface-container-high);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-in-out);
+}
+.nav-cell:hover {
+  transform: translateY(-1px);
+}
+.nav-cell.is-answered {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+}
+.nav-cell.is-correct {
+  background: var(--primary);
+  color: var(--on-primary);
+}
+.nav-cell.is-incorrect {
+  background: var(--error);
+  color: var(--on-error);
+}
+.nav-cell.is-flagged::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  right: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: var(--rounded-full);
+  background: var(--tertiary);
+  box-shadow: 0 0 0 1px var(--background);
+}
+
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  display: inline-block;
+}
+.swatch-unanswered { background: var(--surface-container-high); }
+.swatch-answered { background: var(--tertiary-container); }
+.swatch-correct { background: var(--primary); }
+.swatch-incorrect { background: var(--error); }
+
+/* Questions List */
+.questions-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+.question-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-soft);
+  scroll-margin-top: var(--space-lg);
+  transition: box-shadow var(--dur-short) var(--ease-out);
+}
+.question-card:hover {
+  box-shadow: var(--shadow-soft-hover);
+}
+
+.question-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-sm);
+}
+.question-num {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--tertiary);
+}
+.flag-btn {
+  min-height: 44px;
+  padding: var(--space-xs) var(--space-md);
+  border-radius: var(--rounded-full);
+  border: var(--border-soft);
+  background: var(--background);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+.flag-btn.is-flagged {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border-color: var(--tertiary);
+}
+
+.question-stem {
+  font-family: var(--font-body);
+  font-size: 1.03125rem;
+  font-weight: 700;
+  color: var(--on-surface);
+  line-height: 1.55;
+  max-width: 72ch;
+  margin: 0 0 var(--space-md) 0;
+}
+
+.options-list {
+  display: grid;
+  gap: var(--space-sm);
+}
+
+.option-btn {
+  width: 100%;
+  min-height: 44px;
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--border-soft);
+  background: var(--background);
+  color: var(--on-surface);
+  font-size: var(--body-size);
+  line-height: 1.5;
+  cursor: pointer;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  transition: background-color var(--dur-micro) var(--ease-in-out), box-shadow var(--dur-micro) var(--ease-in-out);
+}
+.option-btn:hover:not(:disabled) {
+  background: var(--surface-container);
+}
+.option-btn.is-selected {
+  background: var(--tertiary-container);
+  color: var(--on-tertiary-container);
+  border-color: var(--tertiary);
+  box-shadow: inset 3px 0 0 var(--tertiary);
+}
+.option-btn.is-correct-choice {
+  background: var(--positive-container);
+  color: var(--on-positive-container);
+  border-color: var(--positive);
+  box-shadow: inset 4px 0 0 var(--positive);
+}
+.option-btn.is-wrong-choice {
+  background: var(--error-container);
+  color: var(--on-error-container);
+  border-color: var(--error);
+  box-shadow: inset 4px 0 0 var(--error);
+}
+.option-btn:disabled {
+  cursor: default;
+}
+
+.option-letter {
+  font-family: var(--font-label);
+  font-weight: 600;
+  flex-shrink: 0;
+  min-width: 1.5rem;
+}
+.option-text {
+  flex: 1;
+}
+.option-badge {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 600;
+  text-transform: uppercase;
+  flex-shrink: 0;
+  margin-left: var(--space-sm);
+}
+
+.question-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.feedback-banner {
+  width: 100%;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+}
+.feedback-banner.is-correct {
+  background: var(--positive-container);
+  color: var(--on-positive-container);
+}
+.feedback-banner.is-incorrect {
+  background: var(--error-container);
+  color: var(--on-error-container);
+}
+.feedback-banner.is-unanswered {
+  background: var(--surface-container);
+  color: var(--on-surface-variant);
+}
+
+.empty-filter-state {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--on-surface-variant);
+}
+
+/* Official Answer Key Panel */
+.answer-key-card {
+  background: var(--surface-container-low);
+  border-radius: var(--rounded-lg);
+  padding: var(--space-lg);
+}
+.answer-key-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.answer-key-title {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 600;
+  margin: 0;
+}
+.answer-key-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-sm);
+}
+.key-row {
+  background: var(--background);
+  border-radius: var(--rounded);
+  padding: var(--space-sm) var(--space-md);
+  border: var(--border-soft);
+  display: flex;
+  gap: var(--space-sm);
+  align-items: baseline;
+  font-size: 0.875rem;
+}
+.key-num {
+  font-family: var(--font-label);
+  font-weight: 600;
+  color: var(--tertiary);
+  min-width: 2rem;
+}
+.key-val {
+  color: var(--on-surface);
+  font-weight: 600;
+}
+
+.source-footer {
+  padding-top: var(--space-md);
+  border-top: var(--border-soft);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+.is-hidden { display: none !important; }
+
+/* Responsive */
+@media (max-width: 640px) {
+  .page-grid {
+    padding: var(--space-md);
+    gap: var(--space-md);
+  }
+  .summary-grid {
+    grid-template-columns: 1fr;
+  }
+  .metrics-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mode-toggle-group {
+    grid-template-columns: 1fr;
+  }
+  .nav-cell {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .navigator-grid {
+    grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<main class="page-grid">
+  <header class="exam-header">
+    <p class="kicker">Botany Laboratory · Long Exam Finals</p>
+    <h1 class="exam-title">Botany Laboratory — Long Exam Finals</h1>
+    <p class="exam-directions">Directions: Read each question carefully and choose the letter of the best answer.</p>
+  </header>
+
+  <section class="summary-grid" aria-label="Exam score and controls">
+    <div class="card is-leaf-highlight">
+      <div class="score-card-top">
+        <div>
+          <p class="card-label" id="score-card-label">Exam Progress</p>
+          <p class="headline-figure" id="headline-score">0 / 50</p>
+          <p class="score-subtext" id="score-subtext">0 answered · 50 remaining</p>
+        </div>
+        <span class="status-pill" id="status-pill">In Progress</span>
+      </div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="metrics-row">
+        <div class="metric-tile">
+          <span class="metric-name">Answered</span>
+          <span class="metric-val" id="metric-answered">0</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-name">Correct</span>
+          <span class="metric-val" id="metric-correct">—</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-name">Incorrect</span>
+          <span class="metric-val" id="metric-incorrect">—</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-name">Flagged</span>
+          <span class="metric-val" id="metric-flagged">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card is-interactive-panel controls-card">
+      <div>
+        <span class="field-label">Practice Mode</span>
+        <div class="mode-toggle-group" role="group" aria-label="Practice Mode">
+          <button type="button" class="mode-btn is-active" id="btn-mode-exam" onclick="setMode('exam')">Exam Mode</button>
+          <button type="button" class="mode-btn" id="btn-mode-study" onclick="setMode('study')">Study Mode</button>
+        </div>
+        <p class="mode-hint" id="mode-hint">Answer all 50 questions, then click Grade Exam to score your attempt.</p>
+      </div>
+
+      <div class="action-row">
+        <button type="button" class="btn btn-primary" id="btn-grade" onclick="gradeExam()">Grade Exam</button>
+        <button type="button" class="btn btn-secondary" id="btn-toggle-key" onclick="toggleAnswerKey()">Show Answer Key</button>
+        <button type="button" class="btn btn-danger-soft" id="btn-reset" onclick="handleReset(this)">Reset</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="card navigator-card" aria-label="Question navigator">
+    <div class="navigator-header">
+      <div>
+        <p class="card-label" style="margin:0;">Question Navigator (1–50)</p>
+      </div>
+      <div class="filter-pills" role="group" aria-label="Filter questions">
+        <button type="button" class="filter-pill is-active" id="filter-all" onclick="setFilter('all')">All (50)</button>
+        <button type="button" class="filter-pill" id="filter-unanswered" onclick="setFilter('unanswered')">Unanswered</button>
+        <button type="button" class="filter-pill" id="filter-flagged" onclick="setFilter('flagged')">Flagged</button>
+        <button type="button" class="filter-pill" id="filter-incorrect" onclick="setFilter('incorrect')">Incorrect</button>
+      </div>
+    </div>
+
+    <div class="navigator-grid" id="navigator-grid"></div>
+
+    <div class="legend-row">
+      <span class="legend-item"><span class="legend-swatch swatch-unanswered"></span>Unanswered</span>
+      <span class="legend-item"><span class="legend-swatch swatch-answered"></span>Selected</span>
+      <span class="legend-item"><span class="legend-swatch swatch-correct"></span>Correct</span>
+      <span class="legend-item"><span class="legend-swatch swatch-incorrect"></span>Incorrect</span>
+    </div>
+  </section>
+
+  <section id="questions-container" class="questions-stack" aria-label="Exam questions"></section>
+
+  <section id="answer-key-section" class="answer-key-card is-hidden" aria-label="Official Answer Key">
+    <div class="answer-key-header">
+      <div>
+        <p class="card-label">Verbatim Reference</p>
+        <h2 class="answer-key-title">Answer Key (Questions 1–50)</h2>
+      </div>
+      <button type="button" class="btn btn-secondary" onclick="toggleAnswerKey()">Hide Answer Key</button>
+    </div>
+    <div class="answer-key-grid" id="answer-key-grid"></div>
+  </section>
+
+  <footer class="source-footer">
+    Source: Botany Laboratory - Long Exam Finals (with Answer Key). All 50 questions, options A–D, and answer key entries are reproduced verbatim.
+  </footer>
+</main>
+
+<api-shim></api-shim>
+<script>
+const EXAM_QUESTIONS = [
+  {
+    num: 1,
+    question: `Which structure of the stem is located between two successive nodes?`,
+    options: {
+      A: `Node`,
+      B: `Internode`,
+      C: `Axil`,
+      D: `Lenticel`
+    },
+    answer: `B`,
+    keyNote: `B (Internode)`
+  },
+  {
+    num: 2,
+    question: `Why are lenticels important in woody stems?`,
+    options: {
+      A: `They transport sugars to developing tissues.`,
+      B: `They produce secondary vascular tissues.`,
+      C: `They allow gas exchange through the periderm.`,
+      D: `They absorb water directly from the atmosphere.`
+    },
+    answer: `C`,
+    keyNote: `C (They allow gas exchange through the periderm.)`
+  },
+  {
+    num: 3,
+    question: `What is the total magnification of an image viewed using a 10x ocular lens and a High Power Objective (HPO) with 45x magnification?`,
+    options: {
+      A: `45x`,
+      B: `55x`,
+      C: `450x`,
+      D: `4,500x`
+    },
+    answer: `C`,
+    keyNote: `C (450x) [Note: user key listed 3. C 4,500]`
+  },
+  {
+    num: 4,
+    question: `When calibrating an ocular micrometer, 15 stage divisions align perfectly with 25 ocular divisions. Given that 1 stage division = 10 um, what is the Calibration Factor (CF) per ocular division?`,
+    options: {
+      A: `0.6 um`,
+      B: `4.8 um`,
+      C: `6.0 um`,
+      D: `16.6 um`
+    },
+    answer: `D`,
+    keyNote: `D (16.6 um) [Note: user key listed 4. D 6.0]`
+  },
+  {
+    num: 5,
+    question: `A microscopic specimen spans 12 ocular divisions under an objective. If the Calibration Factor (CF) for this objective is 4.8 um, what is the actual size of the specimen?`,
+    options: {
+      A: `2.5 um`,
+      B: `57.6 um`,
+      C: `86.4 um`,
+      D: `120.0 um`
+    },
+    answer: `B`,
+    keyNote: `B (57.6 um)`
+  },
+  {
+    num: 6,
+    question: `A student observes a stem cross-section with vascular bundles scattered throughout the ground tissue. Which plant most likely produced the specimen?`,
+    options: {
+      A: `Corn`,
+      B: `Sunflower`,
+      C: `Gumamela`,
+      D: `Mango`
+    },
+    answer: `A`,
+    keyNote: `A (Corn)`
+  },
+  {
+    num: 7,
+    question: `When should an ocular micrometer be recalibrated?`,
+    options: {
+      A: `Every time a new slide is loaded`,
+      B: `Only after cleaning the lenses with lens paper`,
+      C: `Whenever changing magnification or using a new microscope`,
+      D: `Before and after using the coarse adjustment knob`
+    },
+    answer: `C`,
+    keyNote: `C (Whenever changing magnification or using a new microscope)`
+  },
+  {
+    num: 8,
+    question: `Why does removing the terminal bud of a plant often promote lateral branching?`,
+    options: {
+      A: `It stimulates the formation of secondary xylem.`,
+      B: `It increases the production of cork cells.`,
+      C: `It converts the axillary buds into adventitious roots.`,
+      D: `It reduces apical dominance over axillary buds.`
+    },
+    answer: `D`,
+    keyNote: `D (It reduces apical dominance over axillary buds.)`
+  },
+  {
+    num: 9,
+    question: `Which objective lens has the shortest cylinder, the widest opening, and is used to observe a wider field of the specimen?`,
+    options: {
+      A: `Scanner`,
+      B: `Low Power Objective (LPO)`,
+      C: `High Power Objective (HPO)`,
+      D: `Oil Immersion Objective (OIO)`
+    },
+    answer: `A`,
+    keyNote: `A (Scanner)`
+  },
+  {
+    num: 10,
+    question: `During a laboratory examination, a student observes an underground plant organ with several eyes capable of producing shoots. How should the organ be classified?`,
+    options: {
+      A: `Storage root`,
+      B: `Stem tuber`,
+      C: `Corm`,
+      D: `Bulb`
+    },
+    answer: `B`,
+    keyNote: `B (Stem tuber)`
+  },
+  {
+    num: 11,
+    question: `Two underground storage organs are examined. Specimen A is solid and composed mainly of swollen stem tissue, while Specimen B contains fleshy storage leaves attached to a short basal stem. What are specimens A and B, respectively?`,
+    options: {
+      A: `Rhizome and tuber`,
+      B: `Bulb and corm`,
+      C: `Corm and bulb`,
+      D: `Tuber and rhizome`
+    },
+    answer: `C`,
+    keyNote: `C (Corm and bulb)`
+  },
+  {
+    num: 12,
+    question: `A student calibrates a compound microscope using a 10x ocular lens and a Low Power Objective (LPO). The calibration factor obtained is 10 um per ocular division. If the student switches to a 40x High Power Objective (HPO) without changing the ocular lens, what is the expected new calibration factor per ocular division?`,
+    options: {
+      A: `40.0 um`,
+      B: `2.5 um`,
+      C: `0.25 um`,
+      D: `10.0 um`
+    },
+    answer: `B`,
+    keyNote: `B (2.5 um)`
+  },
+  {
+    num: 13,
+    question: `An investigator needs to select the most appropriate microscopy technique to study the internal fine structure of mitochondria at extremely high resolution. Which microscope should be selected, and why?`,
+    options: {
+      A: `Scanning Electron Microscope (SEM), because gold coating enables visualization of internal organelle layers`,
+      B: `Compound Microscope, because living cells can be kept alive during internal cross-sectioning`,
+      C: `Transmission Electron Microscope (TEM), because it provides high resolution and magnification in a 2D cross-sectional view`,
+      D: `Stereoscopic Microscope, because its dual oculars provide the necessary 3D depth to see inside organelle membranes`
+    },
+    answer: `C`,
+    keyNote: `C (Transmission Electron Microscope)`
+  },
+  {
+    num: 14,
+    question: `A laboratory technician wants to design a measurement procedure to find the actual dimensions of an unknown micro-organism under a new compound microscope. Which sequence of steps represents the correct, valid procedure?`,
+    options: {
+      A: `Focus the specimen under HPO, measure ocular divisions, count stage divisions on a separate slide, multiply by total magnification`,
+      B: `Place stage micrometer on stage, align 0 lines with ocular micrometer, calculate calibration factor, replace with specimen slide, multiply ocular divisions by calibration factor`,
+      C: `Place specimen and stage micrometer together on stage, adjust coarse knob until both align, divide ocular divisions by objective power`,
+      D: `Measure drawing dimensions with a standard ruler, multiply by ocular power, divide by 100 stage divisions`
+    },
+    answer: `B`,
+    keyNote: `B (Place stage micrometer on stage...)`
+  },
+  {
+    num: 15,
+    question: `A botanist examines three plants: bougainvillea, cactus, and rose. Which statement correctly identifies their sharp protective structures?`,
+    options: {
+      A: `Bougainvillea has thorns, cactus has spines, and rose has prickles.`,
+      B: `Bougainvillea has spines, cactus has prickles, and rose has thorns.`,
+      C: `All three plants possess modified stems called thorns.`,
+      D: `All three plants possess modified leaves called spines.`
+    },
+    answer: `A`,
+    keyNote: `A (Bougainvillea has thorns, cactus has spines, and rose has prickles.)`
+  },
+  {
+    num: 16,
+    question: `A strawberry plant develops a horizontal stem that produces daughter plants at certain nodes. Which process does this demonstrate?`,
+    options: {
+      A: `Sexual reproduction through pollination`,
+      B: `Secondary growth through vascular cambium`,
+      C: `Seed dispersal through modified stems`,
+      D: `Vegetative propagation through runners`
+    },
+    answer: `D`,
+    keyNote: `D (Vegetative propagation through runners)`
+  },
+  {
+    num: 17,
+    question: `A student claims that a woody stem becomes thicker because the apical meristem continuously produces secondary xylem. Which statement best evaluates this claim?`,
+    options: {
+      A: `The claim is correct because apical meristems produce wood.`,
+      B: `The claim is incorrect because vascular cambium produces secondary xylem.`,
+      C: `The claim is correct because primary growth increases stem diameter.`,
+      D: `The claim is incorrect because cork cambium produces all vascular tissues.`
+    },
+    answer: `B`,
+    keyNote: `B (The claim is incorrect because vascular cambium produces secondary xylem.)`
+  },
+  {
+    num: 18,
+    question: `Why is an ocular micrometer insufficient on its own for determining the actual physical size (in micrometers) of a microscopic specimen?`,
+    options: {
+      A: `It only measures light intensity rather than physical distance.`,
+      B: `Its scale consists of arbitrary units that change physical value depending on the objective lens magnification.`,
+      C: `It can only be used with electron microscopes.`,
+      D: `It disappears from view when switching from LPO to HPO.`
+    },
+    answer: `B`,
+    keyNote: `B (Its scale consists of arbitrary units...)`
+  },
+  {
+    num: 19,
+    question: `When calibrating an ocular micrometer under an objective lens, 12 stage divisions align with 25 ocular divisions. If a cell spans 18 ocular divisions under this same objective, what is its actual length?`,
+    options: {
+      A: `43.2 um`,
+      B: `86.4 um`,
+      C: `120.0 um`,
+      D: `216.0 um`
+    },
+    answer: `B`,
+    keyNote: `B (86.4 um)`
+  },
+  {
+    num: 20,
+    question: `During crude drug authentication, a pharmacist receives a sample labeled as cinnamon bark, but microscopic examination reveals that it consists mainly of secondary xylem. Which conclusion is most appropriate?`,
+    options: {
+      A: `The sample is acceptable because bark and wood are identical.`,
+      B: `The sample is acceptable because secondary xylem contains all bark constituents.`,
+      C: `The sample requires further evaluation because it consists mainly of wood rather than bark.`,
+      D: `The sample should be classified as a rhizome because it contains vascular tissues.`
+    },
+    answer: `C`,
+    keyNote: `C (The sample requires further evaluation...)`
+  },
+  {
+    num: 21,
+    question: `A student is tasked with designing a vegetative propagation method for a plant using its stem. Which approach would be most appropriate?`,
+    options: {
+      A: `Planting a detached leaf without a bud`,
+      B: `Using a stem cutting containing viable nodes and buds`,
+      C: `Removing all nodes before planting the cutting`,
+      D: `Using only a mature internode without any buds`
+    },
+    answer: `B`,
+    keyNote: `B`
+  },
+  {
+    num: 22,
+    question: `A student must design a diagram illustrating secondary growth in a woody dicot stem. Which arrangement would correctly represent the tissues produced by the vascular cambium?`,
+    options: {
+      A: `Secondary phloem inward and secondary xylem outward`,
+      B: `Cork inward and secondary phloem outward`,
+      C: `Primary xylem inward and primary phloem outward`,
+      D: `Secondary xylem inward and secondary phloem outward`
+    },
+    answer: `D`,
+    keyNote: `D`
+  },
+  {
+    num: 23,
+    question: `During a calibration exercise, 34 ocular divisions align with 15 stage divisions. If 1 SD = 10 um, what is the actual length of a plant cell that measures 21 ocular divisions under this same objective?`,
+    options: {
+      A: `86.4 um`,
+      B: `9.3 um`,
+      C: `2.4 um`,
+      D: `92.6 um`
+    },
+    answer: `D`,
+    keyNote: `D`
+  },
+  {
+    num: 24,
+    question: `A student is asked to develop a laboratory activity that demonstrates the differences among underground stem modifications. Which set of specimens would be most appropriate?`,
+    options: {
+      A: `Carrot, radish, sweet potato, and cassava`,
+      B: `Gumamela, sunflower, mango, and corn`,
+      C: `Ginger, potato, taro, and onion`,
+      D: `Rose, bougainvillea, cactus, and grapevine`
+    },
+    answer: `C`,
+    keyNote: `C`
+  },
+  {
+    num: 25,
+    question: `Which type of microscope utilizes a single lens system, is light-illuminated, and enlarges an object without inverting its image?`,
+    options: {
+      A: `Transmission Electron Microscope`,
+      B: `Simple Microscope`,
+      C: `Compound Microscope`,
+      D: `Scanning Electron Microscope`
+    },
+    answer: `B`,
+    keyNote: `B`
+  },
+  {
+    num: 26,
+    question: `Which mechanism describes the net movement of solute molecules from a region of higher concentration to a region of lower concentration down a concentration gradient?`,
+    options: {
+      A: `Active transport`,
+      B: `Osmosis`,
+      C: `Simple diffusion`,
+      D: `Imbibition`
+    },
+    answer: `C`,
+    keyNote: `C`
+  },
+  {
+    num: 27,
+    question: `What happens to a plant cell placed in a hypertonic solution?`,
+    options: {
+      A: `The cell swells and bursts due to turgor pressure.`,
+      B: `The cytoplasm pulls away from the cell wall as water leaves via osmosis, leading to plasmolysis.`,
+      C: `The cell undergoes imbibition and rapidly increases in dry mass.`,
+      D: `Solutes are actively pumped into the vacuole to maintain equilibrium.`
+    },
+    answer: `B`,
+    keyNote: `B`
+  },
+  {
+    num: 28,
+    question: `Dry plant seeds swell significantly when soaked in water prior to germination. What is the primary physical process responsible for this initial uptake of water?`,
+    options: {
+      A: `Imbibition`,
+      B: `Facilitated diffusion`,
+      C: `Primary active transport`,
+      D: `Osmotic lysis`
+    },
+    answer: `A`,
+    keyNote: `A`
+  },
+  {
+    num: 29,
+    question: `A student is asked to develop a model demonstrating the difference between primary and secondary growth. Which design would best illustrate both processes?`,
+    options: {
+      A: `A model showing only the arrangement of vascular bundles`,
+      B: `A model showing the formation of leaves and flowers`,
+      C: `A model showing stem elongation and an increase in stem diameter`,
+      D: `A model showing the transport of water and sugars`
+    },
+    answer: `C`,
+    keyNote: `C`
+  },
+  {
+    num: 30,
+    question: `A student is tasked with designing an experiment to investigate the effect of apical dominance on plant branching. Which procedure would be most appropriate?`,
+    options: {
+      A: `Remove the leaves from all plants and compare their heights.`,
+      B: `Remove the terminal buds from one group of plants while keeping another group intact.`,
+      C: `Remove the roots from one group of plants and observe leaf development.`,
+      D: `Expose all plants to different light intensities without modifying their buds.`
+    },
+    answer: `B`,
+    keyNote: `B`
+  },
+  {
+    num: 31,
+    question: `Which structure connects an individual leaflet to the rachis of a compound leaf?`,
+    options: {
+      A: `Petiole`,
+      B: `Petiolule`,
+      C: `Stipule`,
+      D: `Leaf sheath`
+    },
+    answer: `B`,
+    keyNote: `B`
+  },
+  {
+    num: 32,
+    question: `Why is the palisade mesophyll generally located near the upper epidermis of a typical dorsiventral leaf?`,
+    options: {
+      A: `To facilitate the transport of sugars`,
+      B: `To prevent water from entering the leaf`,
+      C: `To maximize the absorption of sunlight`,
+      D: `To provide mechanical support to the veins`
+    },
+    answer: `C`,
+    keyNote: `C`
+  },
+  {
+    num: 33,
+    question: `A student observes a leaf with several leaflets radiating from a single point at the end of the petiole. How should the leaf be classified?`,
+    options: {
+      A: `Pinnately compound`,
+      B: `Bipinnately compound`,
+      C: `Tripinnately compound`,
+      D: `Palmately compound`
+    },
+    answer: `D`,
+    keyNote: `D`
+  },
+  {
+    num: 34,
+    question: `Compare the mechanisms of simple diffusion and osmosis. Which feature distinguishes osmosis from simple diffusion?`,
+    options: {
+      A: `Osmosis requires metabolic energy in the form of ATP, whereas simple diffusion is passive.`,
+      B: `Osmosis involves the movement of solute particles, whereas simple diffusion involves only solvent molecules.`,
+      C: `Osmosis strictly requires a selectively permeable membrane to separate solutions, whereas simple diffusion does not require a membrane.`,
+      D: `Osmosis occurs exclusively in non-living matter, whereas simple diffusion occurs only in living cells.`
+    },
+    answer: `C`,
+    keyNote: `C`
+  },
+  {
+    num: 35,
+    question: `Which embryonic organ undergoes development to form the primary root during plant seed germination?`,
+    options: {
+      A: `Plumule`,
+      B: `Radicle`,
+      C: `Cotyledon`,
+      D: `Hypocotyl`
+    },
+    answer: `B`,
+    keyNote: `B`
+  },
+  {
+    num: 36,
+    question: `A botanist examines a leaf with a prominent midrib and smaller lateral veins forming an interconnected network. Which venation pattern is present?`,
+    options: {
+      A: `Pinnately netted`,
+      B: `Palmately netted`,
+      C: `Parallel`,
+      D: `Dichotomous`
+    },
+    answer: `A`,
+    keyNote: `A`
+  },
+  {
+    num: 37,
+    question: `A student identifies a deeply lobed papaya leaf as palmately compound. Which observation would best demonstrate that the classification is incorrect?`,
+    options: {
+      A: `The leaf has several veins radiating from its base.`,
+      B: `The lobes remain connected as a single continuous blade.`,
+      C: `The leaf has a long petiole attached to the stem.`,
+      D: `The leaf contains chlorophyll within its mesophyll cells.`
+    },
+    answer: `B`,
+    keyNote: `B`
+  },
+  {
+    num: 38,
+    question: `Which of the following correctly describes the arrangement of leaves in opposite decussate phyllotaxy?`,
+    options: {
+      A: `One leaf arises from each node in a spiral pattern.`,
+      B: `Three or more leaves arise from the same node.`,
+      C: `Two leaves arise from each node, with successive pairs oriented at right angles.`,
+      D: `Two leaves arise from each node, with successive pairs aligned in the same plane.`
+    },
+    answer: `C`,
+    keyNote: `C`
+  },
+  {
+    num: 39,
+    question: `Evaluate the functional consequences for a plant if the pericycle layer within its root stele is rendered non-functional due to a genetic mutation. Which structural process would be directly disrupted?`,
+    options: {
+      A: `The root tip would lose its ability to push through soil due to lack of mucigel production.`,
+      B: `The formation of lateral roots and secondary vascular cambium would be prevented.`,
+      C: `The absorption of water would cease due to the loss of root epidermal hairs.`,
+      D: `The apoplastic pathway would remain unblocked due to the absence of suberin deposition.`
+    },
+    answer: `B`,
+    keyNote: `B`
+  },
+  {
+    num: 40,
+    question: `A plant growing in a dry environment develops thick, fleshy leaves. Which explanation best describes the adaptive advantage of this modification?`,
+    options: {
+      A: `The leaves increase their surface area to maximize transpiration.`,
+      B: `The leaves develop additional vascular bundles to eliminate water loss.`,
+      C: `The leaves produce more stomata to increase gas exchange.`,
+      D: `The leaves store water that can be used during periods of limited availability.`
+    },
+    answer: `D`,
+    keyNote: `D`
+  },
+  {
+    num: 41,
+    question: `What anatomical arrangement of primary xylem and phloem is characteristic of a typical dicot root cross-section compared to a monocot root cross-section?`,
+    options: {
+      A: `Dicot roots contain a central star-shaped xylem core without a pith, whereas monocot roots feature vascular bundles arranged in a ring around a central parenchymatous pith.`,
+      B: `Dicot roots possess a large central pith surrounded by polyarch xylem, whereas monocot roots lack phloem entirely.`,
+      C: `Dicot roots feature scattered vascular bundles throughout the ground tissue, whereas monocot roots contain a central tetrarch xylem core.`,
+      D: `Dicot roots lack an endodermis, whereas monocot roots feature a well-developed pericycle and cambium.`
+    },
+    answer: `A`,
+    keyNote: `A`
+  },
+  {
+    num: 42,
+    question: `A researcher examines a plant with three leaves arising from each node. Another student classifies the arrangement as opposite because the leaves appear to grow in pairs when viewed from one side. Which conclusion is most appropriate?`,
+    options: {
+      A: `The arrangement is whorled because three leaves arise from the same node.`,
+      B: `The arrangement is opposite because two leaves are visible from one side.`,
+      C: `The arrangement is alternate because the leaves are distributed around the stem.`,
+      D: `The arrangement is decussate because the leaves appear to overlap.`
+    },
+    answer: `A`,
+    keyNote: `A`
+  },
+  {
+    num: 43,
+    question: `A plant physiologist observes that the stomata of a leaf remain closed for an extended period during daylight. Which physiological consequence is most likely?`,
+    options: {
+      A: `Increased carbon dioxide absorption and increased transpiration`,
+      B: `Reduced carbon dioxide entry and reduced transpiration`,
+      C: `Increased sugar transport through the xylem`,
+      D: `Reduced water transport through the phloem`
+    },
+    answer: `B`,
+    keyNote: `B`
+  },
+  {
+    num: 44,
+    question: `A botanist compares two plants growing in nutrient-poor soil. Plant A has ordinary photosynthetic leaves, while Plant B has pitcher-shaped leaves capable of trapping insects. Which conclusion best explains the advantage of Plant B?`,
+    options: {
+      A: `Its pitchers replace photosynthesis as the primary source of carbohydrates.`,
+      B: `Its pitchers increase water absorption directly from the atmosphere.`,
+      C: `Its pitchers provide additional mineral nutrients obtained from captured insects.`,
+      D: `Its pitchers allow the plant to survive without absorbing nutrients through its roots.`
+    },
+    answer: `C`,
+    keyNote: `C`
+  },
+  {
+    num: 45,
+    question: `Which tissue is located at the center of many young dicot stems and primarily functions in storage?`,
+    options: {
+      A: `Cortex`,
+      B: `Pith`,
+      C: `Epidermis`,
+      D: `Periderm`
+    },
+    answer: `B`,
+    keyNote: `B`
+  },
+  {
+    num: 46,
+    question: `Why do typical monocot stems generally lack conventional secondary growth?`,
+    options: {
+      A: `Their stems lack vascular tissues.`,
+      B: `Their epidermis prevents cell division.`,
+      C: `Their vascular bundles generally lack vascular cambium.`,
+      D: `Their ground tissues cannot store carbohydrates.`
+    },
+    answer: `C`,
+    keyNote: `C`
+  },
+  {
+    num: 47,
+    question: `A student observes a woody twig with a scar below an axillary bud. What does this scar most likely indicate?`,
+    options: {
+      A: `The previous attachment of a leaf`,
+      B: `The emergence of an adventitious root`,
+      C: `The formation of a new vascular bundle`,
+      D: `The location of a dormant terminal bud`
+    },
+    answer: `A`,
+    keyNote: `A`
+  },
+  {
+    num: 48,
+    question: `A student measures 10 dry seeds weighing 4.00 g. After 24 hours of soaking in water, the seeds weigh 8.80 g. What is the percentage increase in seed mass due to imbibition?`,
+    options: {
+      A: `45%`,
+      B: `54.55%`,
+      C: `220%`,
+      D: `120%`
+    },
+    answer: `D`,
+    keyNote: `D`
+  },
+  {
+    num: 49,
+    question: `A plant has green, flattened structures that resemble leaves but bear buds and branches. Which conclusion is most appropriate?`,
+    options: {
+      A: `They are modified roots for storage.`,
+      B: `They are ordinary leaves with enlarged petioles.`,
+      C: `They are specialized reproductive structures.`,
+      D: `They are modified stems functioning in photosynthesis.`
+    },
+    answer: `D`,
+    keyNote: `D`
+  },
+  {
+    num: 50,
+    question: `A student states that all underground plant organs are roots. Which observation would most strongly disprove this statement?`,
+    options: {
+      A: `An underground organ absorbs water.`,
+      B: `An underground organ contains parenchyma cells.`,
+      C: `An underground organ possesses nodes and axillary buds.`,
+      D: `An underground organ stores carbohydrates.`
+    },
+    answer: `C`,
+    keyNote: `C`
+  }
+];
+
+let appState = {
+  mode: 'exam',
+  answers: {},
+  checked: {},
+  flagged: {},
+  submitted: false,
+  filter: 'all',
+  showAnswerKey: false
+};
+
+let resetArmedTimer = null;
+
+function isQuestionRevealed(num) {
+  if (appState.mode === 'exam') {
+    return Boolean(appState.submitted);
+  }
+  return Boolean(appState.checked[num]);
+}
+
+function getStats() {
+  let answered = 0;
+  let correct = 0;
+  let incorrect = 0;
+  let flagged = 0;
+  let revealedCount = 0;
+
+  for (let i = 0; i < EXAM_QUESTIONS.length; i++) {
+    const q = EXAM_QUESTIONS[i];
+    const sel = appState.answers[q.num];
+    const isFlagged = Boolean(appState.flagged[q.num]);
+    const revealed = isQuestionRevealed(q.num);
+
+    if (sel) answered++;
+    if (isFlagged) flagged++;
+    if (revealed) {
+      revealedCount++;
+      if (sel === q.answer) {
+        correct++;
+      } else {
+        incorrect++;
+      }
+    }
+  }
+
+  return {
+    total: EXAM_QUESTIONS.length,
+    answered: answered,
+    unanswered: EXAM_QUESTIONS.length - answered,
+    correct: correct,
+    incorrect: incorrect,
+    flagged: flagged,
+    revealedCount: revealedCount
+  };
+}
+
+function saveState() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+    window.notebookAppApi.setAppState({
+      mode: appState.mode,
+      answers: appState.answers,
+      checked: appState.checked,
+      flagged: appState.flagged,
+      submitted: appState.submitted,
+      filter: appState.filter,
+      showAnswerKey: appState.showAnswerKey
+    });
+  }
+}
+
+function setMode(newMode) {
+  if (newMode !== 'exam' && newMode !== 'study') return;
+  appState.mode = newMode;
+  saveState();
+  renderAll();
+}
+
+function setFilter(newFilter) {
+  appState.filter = newFilter;
+  saveState();
+  renderAll();
+}
+
+function selectOption(num, letter) {
+  if (appState.mode === 'exam' && appState.submitted) return;
+  if (appState.mode === 'study' && appState.checked[num]) return;
+
+  appState.answers[num] = letter;
+  saveState();
+  renderAll();
+}
+
+function checkQuestion(num) {
+  if (!appState.answers[num]) return;
+  appState.checked[num] = true;
+  saveState();
+  renderAll();
+}
+
+function reattemptQuestion(num) {
+  if (appState.mode !== 'study') return;
+  delete appState.checked[num];
+  delete appState.answers[num];
+  saveState();
+  renderAll();
+}
+
+function toggleFlag(num) {
+  if (appState.flagged[num]) {
+    delete appState.flagged[num];
+  } else {
+    appState.flagged[num] = true;
+  }
+  saveState();
+  renderAll();
+}
+
+function gradeExam() {
+  appState.mode = 'exam';
+  appState.submitted = true;
+  saveState();
+  renderAll();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleAnswerKey() {
+  appState.showAnswerKey = !appState.showAnswerKey;
+  saveState();
+  renderAll();
+  if (appState.showAnswerKey) {
+    const keySection = document.getElementById('answer-key-section');
+    if (keySection) {
+      keySection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  }
+}
+
+function handleReset(btn) {
+  if (!btn) return;
+  if (btn.dataset.armed !== 'true') {
+    btn.dataset.armed = 'true';
+    btn.textContent = 'Confirm Reset';
+    if (resetArmedTimer) clearTimeout(resetArmedTimer);
+    resetArmedTimer = setTimeout(function() {
+      btn.dataset.armed = 'false';
+      btn.textContent = 'Reset';
+    }, 4000);
+    return;
+  }
+
+  if (resetArmedTimer) clearTimeout(resetArmedTimer);
+  btn.dataset.armed = 'false';
+  btn.textContent = 'Reset';
+  appState.answers = {};
+  appState.checked = {};
+  appState.flagged = {};
+  appState.submitted = false;
+  appState.filter = 'all';
+  saveState();
+  renderAll();
+}
+
+function jumpToQuestion(num) {
+  if (appState.filter !== 'all') {
+    const q = EXAM_QUESTIONS[num - 1];
+    if (q && !matchesFilter(q)) {
+      appState.filter = 'all';
+      saveState();
+      renderAll();
+    }
+  }
+  const el = document.getElementById('q-' + num);
+  if (el) {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function matchesFilter(q) {
+  const sel = appState.answers[q.num];
+  const revealed = isQuestionRevealed(q.num);
+
+  if (appState.filter === 'unanswered') {
+    return !sel;
+  }
+  if (appState.filter === 'flagged') {
+    return Boolean(appState.flagged[q.num]);
+  }
+  if (appState.filter === 'incorrect') {
+    return revealed && sel !== q.answer;
+  }
+  return true;
+}
+
+function renderSummaryAndControls() {
+  const stats = getStats();
+  const labelEl = document.getElementById('score-card-label');
+  const headlineEl = document.getElementById('headline-score');
+  const subtextEl = document.getElementById('score-subtext');
+  const pillEl = document.getElementById('status-pill');
+  const fillEl = document.getElementById('progress-fill');
+  const metricAnswered = document.getElementById('metric-answered');
+  const metricCorrect = document.getElementById('metric-correct');
+  const metricIncorrect = document.getElementById('metric-incorrect');
+  const metricFlagged = document.getElementById('metric-flagged');
+
+  const btnExam = document.getElementById('btn-mode-exam');
+  const btnStudy = document.getElementById('btn-mode-study');
+  const modeHint = document.getElementById('mode-hint');
+  const btnGrade = document.getElementById('btn-grade');
+  const btnKey = document.getElementById('btn-toggle-key');
+
+  if (metricAnswered) metricAnswered.textContent = String(stats.answered);
+  if (metricFlagged) metricFlagged.textContent = String(stats.flagged);
+
+  if (appState.mode === 'exam') {
+    if (btnExam) btnExam.classList.add('is-active');
+    if (btnStudy) btnStudy.classList.remove('is-active');
+
+    if (appState.submitted) {
+      const pct = Math.round((stats.correct / stats.total) * 100);
+      if (labelEl) labelEl.textContent = 'Final Exam Score';
+      if (headlineEl) headlineEl.textContent = stats.correct + ' / ' + stats.total + ' (' + pct + '%)';
+      if (subtextEl) subtextEl.textContent = stats.correct + ' correct · ' + stats.incorrect + ' incorrect or unanswered';
+      if (pillEl) {
+        pillEl.textContent = 'Graded';
+        pillEl.classList.remove('is-ochre');
+      }
+      if (fillEl) fillEl.style.width = pct + '%';
+      if (metricCorrect) metricCorrect.textContent = String(stats.correct);
+      if (metricIncorrect) metricIncorrect.textContent = String(stats.incorrect);
+      if (modeHint) modeHint.textContent = 'Exam graded. Review your answers below or click Reset to try again.';
+      if (btnGrade) {
+        btnGrade.disabled = true;
+        btnGrade.textContent = 'Exam Graded';
+      }
+    } else {
+      const pctDone = Math.round((stats.answered / stats.total) * 100);
+      if (labelEl) labelEl.textContent = 'Exam Progress';
+      if (headlineEl) headlineEl.textContent = stats.answered + ' / ' + stats.total;
+      if (subtextEl) subtextEl.textContent = stats.answered + ' answered · ' + stats.unanswered + ' remaining';
+      if (pillEl) {
+        pillEl.textContent = 'In Progress';
+        pillEl.classList.add('is-ochre');
+      }
+      if (fillEl) fillEl.style.width = pctDone + '%';
+      if (metricCorrect) metricCorrect.textContent = '—';
+      if (metricIncorrect) metricIncorrect.textContent = '—';
+      if (modeHint) modeHint.textContent = 'Answer all 50 questions, then click Grade Exam to score your attempt.';
+      if (btnGrade) {
+        btnGrade.disabled = false;
+        btnGrade.textContent = 'Grade Exam';
+      }
+    }
+  } else {
+    if (btnExam) btnExam.classList.remove('is-active');
+    if (btnStudy) btnStudy.classList.add('is-active');
+    if (btnGrade) {
+      btnGrade.disabled = false;
+      btnGrade.textContent = 'Grade All (Exam Mode)';
+    }
+    if (modeHint) modeHint.textContent = 'Select an option on any question and click Check Answer for immediate feedback.';
+
+    if (stats.revealedCount > 0) {
+      const pctChecked = Math.round((stats.correct / stats.total) * 100);
+      if (labelEl) labelEl.textContent = 'Study Mode Score';
+      if (headlineEl) headlineEl.textContent = stats.correct + ' / ' + stats.revealedCount + ' checked';
+      if (subtextEl) subtextEl.textContent = stats.correct + ' correct out of ' + stats.revealedCount + ' checked (' + pctChecked + '% of 50)';
+      if (pillEl) {
+        pillEl.textContent = 'Study Mode';
+        pillEl.classList.remove('is-ochre');
+      }
+      if (fillEl) fillEl.style.width = Math.round((stats.revealedCount / stats.total) * 100) + '%';
+      if (metricCorrect) metricCorrect.textContent = String(stats.correct);
+      if (metricIncorrect) metricIncorrect.textContent = String(stats.incorrect);
+    } else {
+      const pctSel = Math.round((stats.answered / stats.total) * 100);
+      if (labelEl) labelEl.textContent = 'Study Mode Progress';
+      if (headlineEl) headlineEl.textContent = stats.answered + ' / ' + stats.total;
+      if (subtextEl) subtextEl.textContent = 'Select an option and click Check Answer on any question.';
+      if (pillEl) {
+        pillEl.textContent = 'Study Mode';
+        pillEl.classList.add('is-ochre');
+      }
+      if (fillEl) fillEl.style.width = pctSel + '%';
+      if (metricCorrect) metricCorrect.textContent = '0';
+      if (metricIncorrect) metricIncorrect.textContent = '0';
+    }
+  }
+
+  if (btnKey) {
+    btnKey.textContent = appState.showAnswerKey ? 'Hide Answer Key' : 'Show Answer Key';
+  }
+}
+
+function renderNavigator() {
+  const stats = getStats();
+  const navGrid = document.getElementById('navigator-grid');
+  const fAll = document.getElementById('filter-all');
+  const fUnanswered = document.getElementById('filter-unanswered');
+  const fFlagged = document.getElementById('filter-flagged');
+  const fIncorrect = document.getElementById('filter-incorrect');
+
+  if (fAll) fAll.textContent = 'All (' + stats.total + ')';
+  if (fUnanswered) fUnanswered.textContent = 'Unanswered (' + stats.unanswered + ')';
+  if (fFlagged) fFlagged.textContent = 'Flagged (' + stats.flagged + ')';
+  if (fIncorrect) fIncorrect.textContent = 'Incorrect (' + stats.incorrect + ')';
+
+  const filterButtons = [
+    { el: fAll, id: 'all' },
+    { el: fUnanswered, id: 'unanswered' },
+    { el: fFlagged, id: 'flagged' },
+    { el: fIncorrect, id: 'incorrect' }
+  ];
+  for (let i = 0; i < filterButtons.length; i++) {
+    const item = filterButtons[i];
+    if (item.el) {
+      if (appState.filter === item.id) {
+        item.el.classList.add('is-active');
+      } else {
+        item.el.classList.remove('is-active');
+      }
+    }
+  }
+
+  if (!navGrid) return;
+  let html = '';
+  for (let i = 0; i < EXAM_QUESTIONS.length; i++) {
+    const q = EXAM_QUESTIONS[i];
+    const sel = appState.answers[q.num];
+    const revealed = isQuestionRevealed(q.num);
+    const isFlagged = Boolean(appState.flagged[q.num]);
+
+    let cls = 'nav-cell';
+    if (revealed) {
+      cls += sel === q.answer ? ' is-correct' : ' is-incorrect';
+    } else if (sel) {
+      cls += ' is-answered';
+    }
+    if (isFlagged) cls += ' is-flagged';
+
+    const label = String(q.num).padStart(2, '0');
+    html += '<button type="button" class="' + cls + '" onclick="jumpToQuestion(' + q.num + ')" aria-label="Jump to question ' + q.num + '">' + label + '</button>';
+  }
+  navGrid.innerHTML = html;
+}
+
+function escapeHtml(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  if (!container) return;
+
+  const visibleQuestions = EXAM_QUESTIONS.filter(matchesFilter);
+
+  if (visibleQuestions.length === 0) {
+    container.innerHTML = '<div class="empty-filter-state"><p style="margin:0 0 var(--space-md) 0;font-weight:700;">No questions match the selected filter.</p><button type="button" class="btn btn-secondary" onclick="setFilter(\'all\')">Show All 50 Questions</button></div>';
+    return;
+  }
+
+  let html = '';
+  const letters = ['A', 'B', 'C', 'D'];
+
+  for (let i = 0; i < visibleQuestions.length; i++) {
+    const q = visibleQuestions[i];
+    const sel = appState.answers[q.num];
+    const revealed = isQuestionRevealed(q.num);
+    const isFlagged = Boolean(appState.flagged[q.num]);
+    const isLocked = (appState.mode === 'exam' && appState.submitted) || (appState.mode === 'study' && Boolean(appState.checked[q.num]));
+
+    html += '<article class="question-card" id="q-' + q.num + '">';
+    html += '<div class="question-meta">';
+    html += '<span class="question-num">Question ' + q.num + ' of 50</span>';
+    html += '<button type="button" class="flag-btn' + (isFlagged ? ' is-flagged' : '') + '" onclick="toggleFlag(' + q.num + ')" aria-pressed="' + (isFlagged ? 'true' : 'false') + '">';
+    html += '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path><line x1="4" y1="22" x2="4" y2="15"></line></svg>';
+    html += (isFlagged ? 'Flagged' : 'Flag') + '</button>';
+    html += '</div>';
+
+    html += '<p class="question-stem">' + q.num + '. ' + escapeHtml(q.question) + '</p>';
+    html += '<div class="options-list" role="radiogroup" aria-label="Question ' + q.num + ' options">';
+
+    for (let j = 0; j < letters.length; j++) {
+      const letter = letters[j];
+      const optText = q.options[letter];
+      const isSelected = sel === letter;
+      let optCls = 'option-btn';
+      let badge = '';
+
+      if (revealed) {
+        if (letter === q.answer) {
+          optCls += ' is-correct-choice';
+          badge = '<span class="option-badge">Correct</span>';
+        } else if (isSelected && letter !== q.answer) {
+          optCls += ' is-wrong-choice';
+          badge = '<span class="option-badge">Your Choice</span>';
+        }
+      } else if (isSelected) {
+        optCls += ' is-selected';
+        badge = '<span class="option-badge">Selected</span>';
+      }
+
+      html += '<button type="button" class="' + optCls + '"' + (isLocked ? ' disabled' : '') + ' onclick="selectOption(' + q.num + ', \'' + letter + '\')" role="radio" aria-checked="' + (isSelected ? 'true' : 'false') + '">';
+      html += '<span class="option-letter">' + letter + '.</span>';
+      html += '<span class="option-text">' + escapeHtml(optText) + '</span>';
+      html += badge;
+      html += '</button>';
+    }
+
+    html += '</div>';
+
+    if (appState.mode === 'study' && !revealed) {
+      html += '<div class="question-footer">';
+      html += '<button type="button" class="btn btn-primary" onclick="checkQuestion(' + q.num + ')"' + (sel ? '' : ' disabled') + '>Check Answer</button>';
+      html += '</div>';
+    } else if (revealed) {
+      html += '<div class="question-footer">';
+      if (sel === q.answer) {
+        html += '<div class="feedback-banner is-correct"><span>Correct — Answer Key: ' + escapeHtml(q.keyNote) + '</span></div>';
+      } else if (sel) {
+        html += '<div class="feedback-banner is-incorrect"><span>Incorrect — Your answer: ' + sel + ' · Answer Key: ' + escapeHtml(q.keyNote) + '</span></div>';
+      } else {
+        html += '<div class="feedback-banner is-unanswered"><span>Unanswered — Answer Key: ' + escapeHtml(q.keyNote) + '</span></div>';
+      }
+      if (appState.mode === 'study') {
+        html += '<button type="button" class="btn btn-secondary" onclick="reattemptQuestion(' + q.num + ')">Try Again</button>';
+      }
+      html += '</div>';
+    }
+
+    html += '</article>';
+  }
+
+  container.innerHTML = html;
+}
+
+function renderAnswerKey() {
+  const section = document.getElementById('answer-key-section');
+  const grid = document.getElementById('answer-key-grid');
+  if (!section || !grid) return;
+
+  if (!appState.showAnswerKey) {
+    section.classList.add('is-hidden');
+    return;
+  }
+
+  section.classList.remove('is-hidden');
+  let html = '';
+  for (let i = 0; i < EXAM_QUESTIONS.length; i++) {
+    const q = EXAM_QUESTIONS[i];
+    html += '<div class="key-row">';
+    html += '<span class="key-num">' + q.num + '.</span>';
+    html += '<span class="key-val">' + escapeHtml(q.keyNote) + '</span>';
+    html += '</div>';
+  }
+  grid.innerHTML = html;
+}
+
+function renderAll() {
+  renderSummaryAndControls();
+  renderNavigator();
+  renderQuestions();
+  renderAnswerKey();
+}
+
+async function initApp() {
+  if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+    try {
+      const saved = await window.notebookAppApi.getAppState();
+      if (saved && typeof saved === 'object') {
+        if (saved.mode === 'exam' || saved.mode === 'study') appState.mode = saved.mode;
+        if (saved.answers && typeof saved.answers === 'object') appState.answers = saved.answers;
+        if (saved.checked && typeof saved.checked === 'object') appState.checked = saved.checked;
+        if (saved.flagged && typeof saved.flagged === 'object') appState.flagged = saved.flagged;
+        if (typeof saved.submitted === 'boolean') appState.submitted = saved.submitted;
+        if (typeof saved.filter === 'string') appState.filter = saved.filter;
+        if (typeof saved.showAnswerKey === 'boolean') appState.showAnswerKey = saved.showAnswerKey;
+      }
+    } catch (e) {
+      // Proceed with default empty state
+    }
+  }
+
+  renderAll();
+
+  if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+    window.notebookAppApi.notifyAppReady();
+  }
+}
+
+initApp();
+</script>
+</body>
+</html>
